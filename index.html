@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOB MARKET - سوبر ماركت إلكتروني</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+                   RESET & BASE
+                   ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        :root {
+            --primary: #e74c3c;
+            --primary-dark: #c0392b;
+            --secondary: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #f5f6fa;
+            --dark: #2d3436;
+            --gray: #636e72;
+            --white: #ffffff;
+            --shadow: 0 5px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 10px 30px rgba(0,0,0,0.15);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --light: #1a1a2e;
+            --dark: #f5f6fa;
+            --white: #16213e;
+            --gray: #a0a0b0;
+            --shadow: 0 5px 20px rgba(0,0,0,0.3);
+            --shadow-hover: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--dark);
+            transition: var(--transition);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============================================
+                   SCROLLBAR
+                   ============================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* ============================================
+                   HEADER
+                   ============================================ */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 12px 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .logo i {
+            font-size: 32px;
+        }
+
+        /* Search */
+        .search-box {
+            flex: 1;
+            max-width: 500px;
+            min-width: 200px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border: 2px solid #eee;
+            border-radius: 50px;
+            font-size: 15px;
+            transition: var(--transition);
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.15);
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        /* Header Actions */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-actions .action-btn {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--dark);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 50%;
+            background: var(--light);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-actions .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .header-actions .action-btn .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--primary);
+            color: white;
+            font-size: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--dark);
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--light);
+            transform: rotate(30deg);
+        }
+
+        /* ============================================
+                   CATEGORIES NAV
+                   ============================================ */
+        .categories-nav {
+            background: var(--white);
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            overflow-x: auto;
+            position: sticky;
+            top: 76px;
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .categories-nav::-webkit-scrollbar {
+            height: 3px;
+        }
+
+        .categories-list {
+            display: flex;
+            gap: 5px;
+            flex-wrap: nowrap;
+            padding: 5px 0;
+        }
+
+        .categories-list li a {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray);
+            transition: var(--transition);
+            white-space: nowrap;
+            display: block;
+            border: 2px solid transparent;
+        }
+
+        .categories-list li a:hover,
+        .categories-list li a.active {
+            color: var(--primary);
+            background: rgba(231, 76, 60, 0.08);
+            border-color: var(--primary);
+        }
+
+        /* ============================================
+                   HERO BANNER
+                   ============================================ */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: var(--border-radius);
+            padding: 50px 40px;
+            margin: 25px 0;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .hero-content .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: white;
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .hero-content .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .hero-image {
+            font-size: 120px;
+            opacity: 0.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ============================================
+                   SECTION TITLE
+                   ============================================ */
+        .section-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 40px 0 25px;
+        }
+
+        .section-title h2 {
+            font-size: 28px;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        .section-title a {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .section-title a:hover {
+            color: var(--primary-dark);
+        }
+
+        /* ============================================
+                   PRODUCTS GRID
+                   ============================================ */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .product-card .discount-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--danger);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        .product-card .wishlist-btn {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--gray);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-card .wishlist-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .product-card .wishlist-btn.active {
+            color: var(--primary);
+        }
+
+        .product-image {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light);
+            padding: 20px;
+            font-size: 80px;
+        }
+
+        .product-info {
+            padding: 18px 18px 22px;
+        }
+
+        .product-info .product-name {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-info .product-category {
+            font-size: 13px;
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .product-info .product-rating {
+            color: var(--warning);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .product-info .product-rating span {
+            color: var(--gray);
+            margin-right: 5px;
+        }
+
+        .product-info .product-price {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .product-info .product-price .current {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .product-info .product-price .old {
+            font-size: 16px;
+            color: var(--gray);
+            text-decoration: line-through;
+        }
+
+        .product-info .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 50px;
+            background: var(--primary);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .product-info .add-to-cart:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        .product-info .add-to-cart:active {
+            transform: scale(0.95);
+        }
+
+        .product-info .add-to-cart.in-cart {
+            background: var(--success);
+        }
+
+        /* ============================================
+                   TOAST NOTIFICATION
+                   ============================================ */
+        .toast-container {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--white);
+            color: var(--dark);
+            padding: 16px 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 280px;
+            max-width: 400px;
+            transform: translateX(-120%);
+            animation: slideInRight 0.5s forwards;
+            border-right: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-right-color: var(--danger);
+        }
+
+        .toast i {
+            font-size: 22px;
+        }
+
+        .toast .toast-icon.success {
+            color: var(--success);
+        }
+
+        .toast .toast-icon.error {
+            color: var(--danger);
+        }
+
+        @keyframes slideInRight {
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOutRight {
+            to {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================
+                   CART SIDEBAR
+                   ============================================ */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -420px;
+            width: 400px;
+            height: 100%;
+            background: var(--white);
+            z-index: 2001;
+            transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .cart-sidebar.active {
+            left: 0;
+        }
+
+        .cart-sidebar .cart-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-sidebar .cart-header h3 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .cart-sidebar .cart-header .close-cart {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .cart-sidebar .cart-header .close-cart:hover {
+            color: var(--danger);
+            transform: rotate(90deg);
+        }
+
+        .cart-sidebar .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px 20px;
+        }
+
+        .cart-sidebar .cart-items .empty-cart {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--gray);
+        }
+
+        .cart-sidebar .cart-items .empty-cart i {
+            font-size: 60px;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .cart-item .item-icon {
+            font-size: 35px;
+            width: 50px;
+            text-align: center;
+        }
+
+        .cart-item .item-info {
+            flex: 1;
+        }
+
+        .cart-item .item-info .item-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .cart-item .item-info .item-price {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .cart-item .item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-item .item-qty button {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 50%;
+            background: var(--light);
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .cart-item .item-qty button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .cart-item .item-qty span {
+            font-weight: 700;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .cart-item .remove-item {
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 16px;
+            transition: var(--transition);
+            padding: 5px;
+        }
+
+        .cart-item .remove-item:hover {
+            color: var(--danger);
+        }
+
+        .cart-sidebar .cart-footer {
+            padding: 20px 25px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .cart-sidebar .cart-footer .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .cart-sidebar .cart-footer .cart-total span:last-child {
+            color: var(--primary);
+        }
+
+        .cart-sidebar .cart-footer .checkout-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 50px;
+            background: var(--primary);
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-sidebar .cart-footer .checkout-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ============================================
+                   FOOTER
+                   ============================================ */
+        .footer {
+            background: var(--white);
+            padding: 50px 0 25px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-content h4 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .footer-content ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-content ul li a {
+            color: var(--gray);
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .footer-content ul li a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* ============================================
+                   RESPONSIVE
+                   ============================================ */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .logo {
+                justify-content: center;
+                font-size: 24px;
+            }
+
+            .search-box {
+                max-width: 100%;
+            }
+
+            .header-actions {
+                justify-content: center;
+            }
+
+            .categories-nav {
+                top: 140px;
+            }
+
+            .hero {
+                padding: 30px 20px;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 28px;
+            }
+
+            .hero-image {
+                font-size: 70px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+            }
+
+            .product-image {
+                height: 130px;
+                font-size: 50px;
+                padding: 10px;
+            }
+
+            .product-info {
+                padding: 12px 14px 16px;
+            }
+
+            .product-info .product-name {
+                font-size: 14px;
+            }
+
+            .product-info .product-price .current {
+                font-size: 18px;
+            }
+
+            .product-info .add-to-cart {
+                font-size: 14px;
+                padding: 10px;
+            }
+
+            .section-title h2 {
+                font-size: 22px;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                left: -100%;
+            }
+
+            .cart-sidebar.active {
+                left: 0;
+            }
+
+            .toast-container {
+                left: 10px;
+                right: 10px;
+            }
+
+            .toast {
+                min-width: auto;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .hero-content h1 {
+                font-size: 22px;
+            }
+
+            .hero-content p {
+                font-size: 14px;
+            }
+
+            .hero-content .btn {
+                padding: 10px 25px;
+                font-size: 14px;
+            }
+
+            .header-actions .action-btn {
+                width: 38px;
+                height: 38px;
+                font-size: 18px;
+            }
+
+            .categories-list li a {
+                font-size: 12px;
+                padding: 6px 14px;
+            }
+        }
+
+        /* ============================================
+                   LOADING SKELETON
+                   ============================================ */
+        .skeleton {
+            background: linear-gradient(90deg, var(--light) 25%, #e0e0e0 50%, var(--light) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-store"></i>
+                    BOOB <span>MARKET</span>
+                </a>
+
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث عن منتج...">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="header-actions">
+                    <button class="action-btn" id="wishlistBtn" title="المفضلة">
+                        <i class="fas fa-heart"></i>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </button>
+                    <button class="action-btn" id="cartBtn" title="السلة">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </button>
+                    <button class="action-btn" id="loginBtn" title="حسابي">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <button class="theme-toggle" id="themeToggle" title="تغيير المظهر">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    CATEGORIES NAV
+    ============================================ -->
+    <nav class="categories-nav" id="categoriesNav">
+        <div class="container">
+            <ul class="categories-list" id="categoriesList">
+                <!-- يتم إضافة الأقسام عبر JavaScript -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================
+    MAIN CONTENT
+    ============================================ -->
+    <main class="container">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>عروض حصرية!</h1>
+                <p>تسوق الآن واحصل على خصومات تصل إلى 50% على جميع المنتجات</p>
+                <button class="btn" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">
+                    <i class="fas fa-shopping-bag"></i> تسوق الآن
+                </button>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-shopping-bag"></i>
+            </div>
+        </section>
+
+        <!-- PRODUCTS -->
+        <div id="productsSection">
+            <div class="section-title">
+                <h2>🛍️ جميع المنتجات</h2>
+                <span id="productCount" style="color:var(--gray);font-size:15px;"></span>
+            </div>
+
+            <!-- Filters -->
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+                <select id="categoryFilter" style="padding:8px 16px;border-radius:50px;border:2px solid #eee;background:var(--white);color:var(--dark);font-size:14px;">
+                    <option value="all">جميع الأقسام</option>
+                </select>
+                <select id="sortFilter" style="padding:8px 16px;border-radius:50px;border:2px solid #eee;background:var(--white);color:var(--dark);font-size:14px;">
+                    <option value="default">الترتيب الافتراضي</option>
+                    <option value="price-low">السعر: من الأقل للأعلى</option>
+                    <option value="price-high">السعر: من الأعلى للأقل</option>
+                    <option value="rating">الأعلى تقييماً</option>
+                    <option value="name">الاسم</option>
+                </select>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- يتم إضافة المنتجات عبر JavaScript -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============================================
+    CART SIDEBAR
+    ============================================ -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fas fa-shopping-cart" style="color:var(--primary);"></i> سلة المشتريات</h3>
+            <button class="close-cart" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- يتم إضافة عناصر السلة عبر JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>الإجمالي:</span>
+                <span id="cartTotal">0.00 ر.س</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">
+                <i class="fas fa-credit-card"></i> إتمام الطلب
+            </button>
+        </div>
+    </div>
+
+    <!-- ============================================
+    TOAST CONTAINER
+    ============================================ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h4><i class="fas fa-store" style="color:var(--primary);"></i> BOOB MARKET</h4>
+                    <p style="color:var(--gray);font-size:14px;line-height:1.8;">
+                        سوبر ماركت إلكتروني متكامل<br>
+                        نوفر لك أفضل المنتجات بأفضل الأسعار
+                    </p>
+                </div>
+                <div>
+                    <h4>روابط سريعة</h4>
+                    <ul>
+                        <li><a href="#">الرئيسية</a></li>
+                        <li><a href="#">المنتجات</a></li>
+                        <li><a href="#">العروض</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>حسابي</h4>
+                    <ul>
+                        <li><a href="#">تسجيل الدخول</a></li>
+                        <li><a href="#">إنشاء حساب</a></li>
+                        <li><a href="#">طلباتي</a></li>
+                        <li><a href="#">المفضلة</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>تواصل معنا</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-phone"></i> 9200-12345</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@boobmarket.com</a></li>
+                        <li><a href="#"><i class="fab fa-whatsapp"></i> واتساب</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 BOOB MARKET. جميع الحقوق محفوظة
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    JAVASCRIPT
+    ============================================ -->
+    <script>
+        // ============================================
+        // DATA
+        // ============================================
+        const categoriesData = [
+            { id: 1, name: 'ألبان', icon: 'fa-cheese' },
+            { id: 2, name: 'لحوم', icon: 'fa-drumstick-bite' },
+            { id: 3, name: 'خضار', icon: 'fa-carrot' },
+            { id: 4, name: 'فواكه', icon: 'fa-apple-alt' },
+            { id: 5, name: 'معلبات', icon: 'fa-can-food' },
+            { id: 6, name: 'مشروبات', icon: 'fa-wine-bottle' },
+            { id: 7, name: 'حلويات', icon: 'fa-candy-cane' },
+            { id: 8, name: 'منظفات', icon: 'fa-pump-soap' },
+            { id: 9, name: 'مستلزمات منزلية', icon: 'fa-home' }
+        ];
+
+        const productsData = [
+            { id: 1, name: 'حليب طازج 1 لتر', category: 'ألبان', price: 6.50, oldPrice: 8.00, rating: 4.8, reviews: 124,
+                icon: 'fa-bottle-water', discount: 19 },
+            { id: 2, name: 'جبنة شيدر 250 جم', category: 'ألبان', price: 12.00, oldPrice: 15.00, rating: 4.5, reviews: 89,
+                icon: 'fa-cheese', discount: 20 },
+            { id: 3, name: 'زبادي يوناني 500 جم', category: 'ألبان', price: 9.50, oldPrice: null, rating: 4.7, reviews: 56,
+                icon: 'fa-bowl-food', discount: 0 },
+            { id: 4, name: 'لحم بقري طازج 1 كجم', category: 'لحوم', price: 45.00, oldPrice: 55.00, rating: 4.9, reviews: 78,
+                icon: 'fa-drumstick-bite', discount: 18 },
+            { id: 5, name: 'دجاج كامل 1.2 كجم', category: 'لحوم', price: 28.00, oldPrice: 32.00, rating: 4.6, reviews: 102,
+                icon: 'fa-bacon', discount: 13 },
+            { id: 6, name: 'لحم مفروم 500 جم', category: 'لحوم', price: 22.00, oldPrice: null, rating: 4.3, reviews: 67,
+                icon: 'fa-burger', discount: 0 },
+            { id: 7, name: 'طماطم 1 كجم', category: 'خضار', price: 4.50, oldPrice: 6.00, rating: 4.4,

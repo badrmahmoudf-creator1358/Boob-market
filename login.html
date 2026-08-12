@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOB MARKET - تسجيل الدخول</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ============================================
+                   RESET & BASE
+                   ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        :root {
+            --primary: #e74c3c;
+            --primary-dark: #c0392b;
+            --secondary: #2c3e50;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --light: #f5f6fa;
+            --dark: #2d3436;
+            --gray: #636e72;
+            --white: #ffffff;
+            --shadow: 0 5px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 10px 30px rgba(0,0,0,0.15);
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --light: #1a1a2e;
+            --dark: #f5f6fa;
+            --white: #16213e;
+            --gray: #a0a0b0;
+            --shadow: 0 5px 20px rgba(0,0,0,0.3);
+            --shadow-hover: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        body {
+            background: var(--light);
+            color: var(--dark);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ============================================
+                   SCROLLBAR
+                   ============================================ */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* ============================================
+                   HEADER
+                   ============================================ */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 12px 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .logo i {
+            font-size: 32px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .header-actions .action-btn {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--dark);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 50%;
+            background: var(--light);
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header-actions .action-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .header-actions .action-btn .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--primary);
+            color: white;
+            font-size: 11px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            color: var(--dark);
+            padding: 8px;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: var(--light);
+            transform: rotate(30deg);
+        }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .back-home:hover {
+            color: var(--primary-dark);
+            transform: translateX(-5px);
+        }
+
+        /* ============================================
+                   LOGIN SECTION
+                   ============================================ */
+        .login-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+
+        .login-wrapper {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            padding: 50px 40px;
+            max-width: 480px;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .login-wrapper .login-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .login-wrapper .login-header .login-icon {
+            font-size: 60px;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .login-wrapper .login-header h2 {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .login-wrapper .login-header p {
+            color: var(--gray);
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+
+        .form-group label i {
+            color: var(--primary);
+            margin-left: 5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 18px 14px 50px;
+            border: 2px solid #eee;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            transition: var(--transition);
+            background: var(--light);
+            color: var(--dark);
+        }
+
+        .input-wrapper input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(231, 76, 60, 0.1);
+        }
+
+        .input-wrapper .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 18px;
+        }
+
+        .input-wrapper .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .input-wrapper .toggle-password:hover {
+            color: var(--primary);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .form-options .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--gray);
+            cursor: pointer;
+        }
+
+        .form-options .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .form-options .forgot-password {
+            color: var(--primary);
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .form-options .forgot-password:hover {
+            color: var(--primary-dark);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: var(--border-radius);
+            background: var(--primary);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .login-btn:hover {
+            background: var(--primary-dark);
+            transform: scale(1.02);
+        }
+
+        .login-btn:active {
+            transform: scale(0.98);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .login-btn .spinner {
+            display: none;
+            animation: spin 1s linear infinite;
+        }
+
+        .login-btn.loading .spinner {
+            display: inline-block;
+        }
+
+        .login-btn.loading .btn-text {
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 15px;
+            color: var(--gray);
+        }
+
+        .register-link a {
+            color: var(--primary);
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .register-link a:hover {
+            color: var(--primary-dark);
+        }
+
+        .social-login {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .social-login p {
+            text-align: center;
+            color: var(--gray);
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .social-login .social-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .social-login .social-buttons button {
+            padding: 12px 25px;
+            border: 2px solid #eee;
+            border-radius: var(--border-radius);
+            background: var(--white);
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .social-login .social-buttons button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .social-login .social-buttons button.google:hover {
+            border-color: #ea4335;
+            color: #ea4335;
+        }
+
+        .social-login .social-buttons button.facebook:hover {
+            border-color: #1877f2;
+            color: #1877f2;
+        }
+
+        /* ============================================
+                   TOAST
+                   ============================================ */
+        .toast-container {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--white);
+            color: var(--dark);
+            padding: 16px 24px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 280px;
+            max-width: 400px;
+            transform: translateX(-120%);
+            animation: slideInRight 0.5s forwards;
+            border-right: 4px solid var(--success);
+        }
+
+        .toast.error {
+            border-right-color: var(--danger);
+        }
+
+        .toast i {
+            font-size: 22px;
+        }
+
+        .toast .toast-icon.success {
+            color: var(--success);
+        }
+
+        .toast .toast-icon.error {
+            color: var(--danger);
+        }
+
+        @keyframes slideInRight {
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideOutRight {
+            to {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+        }
+
+        /* ============================================
+                   FOOTER
+                   ============================================ */
+        .footer {
+            background: var(--white);
+            padding: 30px 0 20px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* ============================================
+                   RESPONSIVE
+                   ============================================ */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .logo {
+                justify-content: center;
+                font-size: 24px;
+            }
+
+            .header-actions {
+                justify-content: center;
+            }
+
+            .login-wrapper {
+                padding: 30px 20px;
+            }
+
+            .login-wrapper .login-header h2 {
+                font-size: 24px;
+            }
+
+            .login-wrapper .login-header .login-icon {
+                font-size: 45px;
+            }
+
+            .form-options {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .social-login .social-buttons {
+                flex-direction: column;
+            }
+
+            .toast-container {
+                left: 10px;
+                right: 10px;
+            }
+
+            .toast {
+                min-width: auto;
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .login-wrapper {
+                padding: 20px 15px;
+            }
+
+            .input-wrapper input {
+                padding: 12px 14px 12px 45px;
+                font-size: 14px;
+            }
+
+            .login-btn {
+                font-size: 16px;
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    HEADER
+    ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-store"></i>
+                    BOOB <span>MARKET</span>
+                </a>
+
+                <div class="header-actions">
+                    <a href="index.html" class="back-home" title="الرئيسية">
+                        <i class="fas fa-home"></i> الرئيسية
+                    </a>
+                    <button class="action-btn" id="cartBtn" title="السلة">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </button>
+                    <button class="theme-toggle" id="themeToggle" title="تغيير المظهر">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================
+    LOGIN SECTION
+    ============================================ -->
+    <section class="login-section">
+        <div class="login-wrapper">
+            <div class="login-header">
+                <span class="login-icon"><i class="fas fa-user-circle"></i></span>
+                <h2>مرحباً بعودتك</h2>
+                <p>تسجيل الدخول إلى حسابك في BOOB MARKET</p>
+            </div>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="email"><i class="fas fa-envelope"></i> البريد الإلكتروني</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="email" placeholder="أدخل بريدك الإلكتروني" required>
+                        <i class="fas fa-envelope input-icon"></i>
+                    </div>
+                    <div class="error-message" id="emailError" style="color:var(--danger);font-size:13px;margin-top:5px;display:none;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password"><i class="fas fa-lock"></i> كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <input type="password" id="password" placeholder="أدخل كلمة المرور" required minlength="6">
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="error-message" id="passwordError" style="color:var(--danger);font-size:13px;margin-top:5px;display:none;"></div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        تذكرني
+                    </label>
+                    <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span class="btn-text"><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</span>
+                    <span class="spinner"><i class="fas fa-spinner"></i></span>
+                </button>
+            </form>
+
+            <div class="register-link">
+                ليس لديك حساب؟ <a href="register.html">إنشاء حساب جديد</a>
+            </div>
+
+            <div class="social-login">
+                <p>أو قم بتسجيل الدخول بواسطة</p>
+                <div class="social-buttons">
+                    <button class="google" onclick="socialLogin('google')">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button class="facebook" onclick="socialLogin('facebook')">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+    TOAST CONTAINER
+    ============================================ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================
+    FOOTER
+    ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 BOOB MARKET. جميع الحقوق محفوظة
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+    JAVASCRIPT
+    ============================================ -->
+    <script>
+        // ============================================
+        // TOAST NOTIFICATION
+        // ============================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            const iconClass = type === 'success' ? 'success' : 'error';
+            toast.innerHTML = `
+                        <i class="fas ${icon} toast-icon ${iconClass}"></i>
+                        <span>${message}</span>
+                    `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'slideOutRight 0.5s forwards';
+                setTimeout(() => toast.remove(), 500);
+            }, 3500);
+        }
+
+        // ============================================
+        // THEME TOGGLE
+        // ============================================
+        const themeToggle = document.getElementById('themeToggle');
+        let currentTheme = localStorage.getItem('theme') || 'light';
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            const icon = themeToggle.querySelector('i');
+            icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+            currentTheme = theme;
+        }
+
+        setTheme(currentTheme);
+
+        themeToggle.addEventListener('click', () => {
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        });
+
+        // ============================================
+        // TOGGLE PASSWORD VISIBILITY
+        // ============================================
+        const togglePassword = document.getElementById('togglePassword');
+        const passwordInput = document.getElementById('password');
+
+        togglePassword.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            togglePassword.querySelector('i').className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+        });
+
+        // ============================================
+        // FORM VALIDATION & LOGIN
+        // ============================================
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const emailInput = document.getElementById('email');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+
+        // Demo accounts
+        const users = [
+            { email: 'admin@boobmarket.com', password: 'admin123', name: 'مدير النظام', role: 'admin' },
+            { email: 'user@boobmarket.com', password: 'user123', name: 'مستخدم', role: 'user' },
+            { email: 'test@test.com', password: '123456', name: 'اختبار', role: 'user' }
+        ];
+
+        // Email validation
+        emailInput.addEventListener('blur', () => {
+            const email = emailInput.value.trim();
+            if (email && !isValidEmail(email)) {
+                emailError.textContent = 'يرجى إدخال بريد إلكتروني صحيح';
+                emailError.style.display = 'block';
+                emailInput.style.borderColor = 'var(--danger)';
+            } else {
+                emailError.style.display = 'none';
+                emailInput.style.borderColor = '#eee';
+            }
+        });
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+
+            // Validate
+            let hasError = false;
+
+            if (!email) {
+                emailError.textContent = 'البريد الإلكتروني مطلوب';
+                emailError.style.display = 'block';
+                emailInput.style.borderColor = 'var(--danger)';
+                hasError = true;
+            } else if (!isValidEmail(email)) {
+                emailError.textContent = 'يرجى إدخال بريد إلكتروني صحيح';
+                emailError.style.display = 'block';
+                emailInput.style.borderColor = 'var(--danger)';
+                hasError = true;
+            } else {
+                emailError.style.display = 'none';
+                emailInput.style.borderColor = '#eee';
+            }
+
+            if (!password) {
+                passwordError.textContent = 'كلمة المرور مطلوبة';
+                passwordError.style.display = 'block';
+                passwordInput.style.borderColor = 'var(--danger)';
+                hasError = true;
+            } else if (password.length < 6) {
+                passwordError.textContent = 'كلمة المرور يجب أن تكون 6 أحرف على الأقل';
+                passwordError.style.display = 'block';
+                passwordInput.style.borderColor = 'var(--danger)';
+                hasError = true;
+            } else {
+                passwordError.style.display = 'none';
+                passwordInput.style.borderColor = '#eee';
+            }
+
+            if (hasError) return;
+
+            // Show loading
+            loginBtn.classList.add('loading');
+            loginBtn.disabled = true;
+
+            // Simulate API request
+            setTimeout(() => {
+                // Find user
+                const user = users.find(u => u.email === email && u.password === password);
+
+                if (user) {
+                    // Success
+                    localStorage.setItem('currentUser', JSON.stringify({
+                        email: user.email,
+                        name: user.name,
+                        role: user.role,
+                        loggedIn: true
+                    }));
+
+                    if (document.getElementById('rememberMe').checked) {
+                        localStorage.setItem('rememberedEmail', email);
+                    } else {
+                        localStorage.removeItem('rememberedEmail');
+                    }
+
+                    showToast(`مرحباً ${user.name}! تم تسجيل الدخول بنجاح 🎉`);
+
+                    // Redirect based on role
+                    setTimeout(() => {
+                        if (user.role === 'admin') {
+                            window.location.href = 'admin/dashboard.html';
+                        } else {
+                            window.location.href = 'index.html';
+                        }
+                    }, 1000);
+                } else {
+                    // Error
+                    showToast('البريد الإلكتروني أو كلمة المرور غير صحيحة', 'error');
+                    loginBtn.classList.remove('loading');
+                    loginBtn.disabled = false;
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            }, 1500);
+        });
+
+        // ============================================
+        // SOCIAL LOGIN
+        // ============================================
+        function socialLogin(provider) {
+            showToast(`جاري الاتصال بـ ${provider}...`, 'success');
+            setTimeout(() => {
+                showToast(`تم تسجيل الدخول بواسطة ${provider} (تجريبي)`, 'success');
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            }, 1500);
+        }
+
+        // ============================================
+        // CART COUNT
+        // ============================================
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+        }
+
+        updateCartBadge();
+
+        // ============================================
+        // AUTO-FILL REMEMBERED EMAIL
+        // ============================================
+        const rememberedEmail = localStorage.getItem('rememberedEmail');
+        if (rememberedEmail) {
+            emailInput.value = rememberedEmail;
+            document.getElementById('rememberMe').checked = true;
+        }
+
+        // ============================================
+        // CHECK IF ALREADY LOGGED IN
+        // ============================================
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (currentUser && currentUser.loggedIn) {
+            showToast(`مرحباً بعودتك ${currentUser.name} 👋`);
+        }
+
+        // ============================================
+        // PREVENT BACK NAVIGATION
+        // ============================================
+        window.addEventListener('popstate', (e) => {
+            if (JSON.parse(localStorage.getItem('currentUser'))?.loggedIn) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>
